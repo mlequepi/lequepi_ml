@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Portafolio SIG</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@7.5.2/ol.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="top">
+    <strong id="marca">Portafolio SIG</strong>
+    <a href="#cv">CV</a>
+    <a href="#visor">Visor WMS</a>
+    <a href="#descargas">Descargas</a>
+    <a href="#qgis">Mapas QGIS Cloud</a>
+  </header>
+
+  <!-- 1. CV -->
+  <section id="cv">
+    <h2>Currículum</h2>
+    <div class="cv">
+      <figure>
+        <img id="cv-foto" src="foto.jpg" alt="Fotografía del autor">
+        <figcaption class="datos">
+          <p><strong id="cv-nombre"></strong></p>
+          <p id="cv-titulo"></p>
+          <p id="cv-ubicacion"></p>
+          <p><a id="cv-correo" href="#"></a></p>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="lead" id="cv-resumen"></p>
+        <div class="cols">
+          <div><h3>Trayectoria profesional</h3><div id="cv-hitos"></div></div>
+          <div><h3>Formación</h3><div id="cv-formacion"></div></div>
+          <div><h3>Cursos</h3><div id="cv-cursos"></div></div>
+          <div><h3>Intereses</h3><ul class="chips" id="cv-intereses"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VISOR OPENLAYERS -->
+  <section id="visor">
+    <h2>Visor de capas WMS</h2>
+    <p class="lead">Mapa base y tres capas publicadas en el servidor IDESinde. Ajusta la transparencia de cada una con su control deslizante.</p>
+    <div class="visor">
+      <div class="panel">
+        <h3>Capas</h3>
+        <div id="controles"></div>
+        <small id="estado-wms"></small>
+      </div>
+      <div id='js-map' class='map'></div>
+    </div>
+  </section>
+
+  <!-- 3. DESCARGAS -->
+  <section id="descargas">
+    <h2>Descargas del servidor</h2>
+    <p class="lead">Capas subidas por cada estudiante del curso. Cada botón descarga la capa en formato KML.</p>
+    <table class="tabla">
+      <thead><tr><th>Apellido</th><th>Capas</th></tr></thead>
+      <tbody id="tabla-descargas"></tbody>
+    </table>
+  </section>
+
+  <!-- 4. QGIS CLOUD -->
+  <section id="qgis">
+    <h2>Mapas en QGIS Cloud</h2>
+    <p class="lead">Mapa elaborado en QGIS y publicado en QGIS Cloud, con tres o más capas simbolizadas y mapa base.</p>
+    <div class="marco"><iframe id="visor-qgis" title="Mapa de QGIS Cloud" loading="lazy" allowfullscreen></iframe></div>
+    <p><a id="qgis-abrir" href="#" target="_blank" rel="noopener">Abrir el mapa en una pestaña nueva</a></p>
+  </section>
+
+  <footer>Práctica de arquitectura basada en servicios · <span id="pie-nombre"></span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@7.5.2/dist/ol.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

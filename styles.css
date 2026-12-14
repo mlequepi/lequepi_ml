@@ -1,0 +1,68 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #f3f5f0;
+  color: #1d2b27;
+  font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0 0 .5em; }
+a { color: #1f5c4a; }
+:focus-visible { outline: 3px solid #b5651d; outline-offset: 2px; }
+
+header.top { position: sticky; top: 0; z-index: 20; background: #1d2b27; color: #fff; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .6rem 1.25rem; }
+header.top strong { font-family: Georgia, serif; font-size: 1.1rem; margin-right: auto; }
+header.top a { color: #dfe8e2; text-decoration: none; font-size: .95rem; }
+header.top a:hover { color: #fff; text-decoration: underline; }
+
+section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.25rem; border-bottom: 1px solid #cdd6cf; }
+section h2 { font-size: 2rem; border-left: 6px solid #1f5c4a; padding-left: .7rem; }
+.lead { max-width: 62ch; color: #41524c; }
+
+/* CV */
+.cv { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; }
+.cv figure { margin: 0; }
+.cv img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px; background: #cdd6cf; border: 1px solid #cdd6cf; }
+.datos { margin-top: 1rem; font-size: .95rem; }
+.datos p { margin: .15rem 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+.hito { position: relative; padding: 0 0 1rem 1.2rem; border-left: 2px solid #cdd6cf; }
+.hito::before { content: ""; position: absolute; left: -6px; top: .45rem; width: 10px; height: 10px; border-radius: 50%; background: #1f5c4a; }
+.hito b { display: block; }
+.hito span { font-size: .9rem; color: #5b6c66; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+.chips li { background: #fff; border: 1px solid #cdd6cf; border-radius: 999px; padding: .15rem .75rem; font-size: .9rem; }
+
+/* Visor */
+.visor { display: grid; grid-template-columns: 300px 1fr; gap: 1rem; }
+.map { height: 560px; width: 100%; border: 1px solid #cdd6cf; border-radius: 4px; background: #dfe6e2; }
+.panel { background: #fff; border: 1px solid #cdd6cf; border-radius: 4px; padding: 1rem; }
+.ctl { margin: 0 0 1rem; }
+.ctl label { display: flex; justify-content: space-between; gap: .5rem; font-weight: 600; font-size: .95rem; }
+.ctl input[type=range] { width: 100%; accent-color: #1f5c4a; }
+.ctl .vis { font-weight: 400; justify-content: flex-start; align-items: center; }
+
+/* Descargas */
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cdd6cf; }
+.tabla th, .tabla td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid #cdd6cf; vertical-align: top; }
+.tabla th { background: #e6ece7; font-size: .92rem; }
+.btn { display: inline-block; margin: .15rem .25rem .15rem 0; padding: .3rem .8rem; border: 1px solid #1f5c4a; background: #1f5c4a; color: #fff; border-radius: 3px; text-decoration: none; font-size: .88rem; }
+.btn:hover { background: #174536; }
+
+/* QGIS Cloud */
+.marco { border: 1px solid #cdd6cf; background: #fff; border-radius: 4px; padding: .5rem; }
+.marco iframe { width: 100%; height: 600px; border: 0; display: block; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.tabs button { font: inherit; padding: .35rem .9rem; border: 1px solid #1f5c4a; background: transparent; color: #1f5c4a; border-radius: 3px; cursor: pointer; }
+.tabs button[aria-pressed=true] { background: #1f5c4a; color: #fff; }
+
+footer { padding: 2rem 1.25rem; text-align: center; color: #5b6c66; font-size: .9rem; }
+
+@media (max-width: 820px) {
+  .cv, .visor { grid-template-columns: 1fr; }
+  .cv figure { max-width: 240px; }
+  .map { height: 420px; }
+  .marco iframe { height: 480px; }
+}
